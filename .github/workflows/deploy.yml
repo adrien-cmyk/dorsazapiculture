@@ -15,15 +15,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Normalisation du dossier distant
-        env:
-          DIR: ${{ secrets.FTP_SERVER_DIR }}
-        run: |
-          DIR="$(printf '%s' "$DIR" | tr -d '[:space:]')"
-          [ -z "$DIR" ] && DIR="./"
-          case "$DIR" in */) ;; *) DIR="$DIR/";; esac
-          echo "FTP_DIR=$DIR" >> "$GITHUB_ENV"
-
       - name: Envoi du dossier public/ sur Infomaniak (FTPS)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -32,4 +23,5 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
           local-dir: ./public/
-          server-dir: ${{ env.FTP_DIR }}
+          # Le compte FTP Infomaniak s'ouvre directement dans le dossier du site
+          server-dir: ./
